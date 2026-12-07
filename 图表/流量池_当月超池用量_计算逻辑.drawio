@@ -1,0 +1,292 @@
+<mxfile host="Electron" agent="Cursor" pages="3">
+  <diagram id="src" name="0-数据源与会话记录">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="0. 一切从「会话流量记录」出发" vertex="1">
+          <mxGeometry height="30" width="400" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="卡详情 · 会话流量记录&#xa;（每条 = 一次刷新）" vertex="1">
+          <mxGeometry height="55" width="200" x="220" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" value="ICCID&#xa;MCC/MNC&#xa;新增流量（MB）&#xa;系统时间" vertex="1">
+          <mxGeometry height="75" width="140" x="60" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;align=left;spacingLeft=8;fontSize=11;" value="上次/当前刷新流量&#xa;（对账展示；计费只认「新增流量」）" vertex="1">
+          <mxGeometry height="55" width="180" x="360" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="map" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="ICCID → 所属流量池？&#xa;否 → 不走池级字段" vertex="1">
+          <mxGeometry height="50" width="200" x="220" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;fontSize=11;" value="由此可派生：&#xa;· 卡当月区域内/区域外用量&#xa;· 流量池列表：池内用量、当月池内用量、当月池外、当月超池&#xa;· 月结快照 → 流量池账单：当月池内用量、超池费用、明细流量池内/外费用" vertex="1">
+          <mxGeometry height="88" width="290" x="175" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="ui" style="endArrow=block;html=1;" target="map">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="map" style="endArrow=block;html=1;" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="per-row" name="1-单条记录处理（实时）">
+    <mxGraphModel dx="1017" dy="656" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="3000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="r0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" value="新入库一条「会话流量记录」&lt;br&gt;· 新增流量（MB）&lt;br&gt;· MCC/MNC、系统时间、ICCID" vertex="1">
+          <mxGeometry height="65" width="220" x="930" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="r44" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="本条用量&#xa;计入本池？" vertex="1">
+          <mxGeometry height="80" width="120" x="980" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="r44hint" parent="1" style="text;html=1;align=left;fontSize=10;fillColor=#fff2cc;rounded=1;spacingLeft=8;verticalAlign=middle;" value="&lt;b&gt;是&lt;/b&gt;：卡在池内且为 active，或待出池&#xa;&lt;b&gt;否&lt;/b&gt;：未入池、active test、cancel" vertex="1">
+          <mxGeometry height="40" width="180" x="1160" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="rskip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="结束&#xa;（不更新该流量池字段）" vertex="1">
+          <mxGeometry height="45" width="150" x="1160" y="262.5" as="geometry" />
+        </mxCell>
+        <mxCell id="qQMV2MXzHZk-n3X7vZD8-4" edge="1" parent="1" source="rmcc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curved=1;curveGeometry=1;strokeColor=#CCCCCC;dashed=1;" target="qQMV2MXzHZk-n3X7vZD8-3">
+          <mxGeometry relative="1" x="-0.0057" as="geometry">
+            <Array as="points">
+              <mxPoint x="1072.5" y="420" />
+              <mxPoint x="1210" y="420" />
+              <mxPoint x="1210" y="485.5" />
+              <mxPoint x="1290" y="485.5" />
+              <mxPoint x="1290" y="494" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rmcc" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="MCC 在&#xa;池目标区域内？" vertex="1">
+          <mxGeometry height="75" width="130" x="975" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="qQMV2MXzHZk-n3X7vZD8-2" edge="1" parent="1" source="rout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curved=1;curveGeometry=1;dashed=1;strokeColor=#CCCCCC;" target="qQMV2MXzHZk-n3X7vZD8-1">
+          <mxGeometry relative="1" x="0.003" as="geometry" />
+        </mxCell>
+        <mxCell id="rout" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=6;fontSize=11;" value="当月池外用量 += 本条新增流量&#xa;不占池内容量，不产生超池" vertex="1">
+          <mxGeometry height="55" width="200" x="1160" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="rin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" value="· 「池内用量」+= 本条（预购跨月；共享 / 月固定只计本月）&lt;br&gt;· 「当月池内用量」+= 本条&lt;br&gt;共享 / 月固定：当月池内用量与池内用量同步" vertex="1">
+          <mxGeometry height="72" width="330" x="875" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="rsw" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="该池&#xa;超量开关&#xa;开启？" vertex="1">
+          <mxGeometry height="75" width="100" x="990" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="rnoover" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="不超池，达量停机" vertex="1">
+          <mxGeometry height="40" width="120" x="1160" y="577.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rover-title" parent="1" style="text;html=1;align=left;fontSize=12;fontStyle=1;" value="超量开启 — 本条对「当月超池」的贡献（仅本月、仅区域内）" vertex="1">
+          <mxGeometry height="25" width="340" x="1050" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="rptype" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="① 池类型？" vertex="1">
+          <mxGeometry height="60" width="110" x="985" y="699.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rq-sh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="共享 / 月固定&#xa;本月额度 Q = 池内总量" vertex="1">
+          <mxGeometry height="52" width="200" x="1120" y="791.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rq-pre" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;spacingLeft=8;fontSize=11;" value="预购&lt;br&gt;本月额度Q = max(0, 池内总量 − 本月1日0点池内用量)" vertex="1">
+          <mxGeometry height="52" width="285" x="755" y="791.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rq-done" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="① 本月「额度」Q 已确定" vertex="1">
+          <mxGeometry height="40" width="230" x="925" y="884.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rcum" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;spacingLeft=8;fontSize=11;" value="② 合计 T = 「当月池内用量」（本条前）+ 本条新增流量&lt;br&gt;（本条已 += 后，T = 当前「当月池内用量」）" vertex="1">
+          <mxGeometry height="68" width="285" x="897.5" y="946" as="geometry" />
+        </mxCell>
+        <mxCell id="rcum-hint" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=10;fillColor=#f5f5f5;fontColor=#333333;" value="预购勿用「池内用量」&lt;br&gt;预购：当月池内用量 ≠ 池内用量；&lt;br&gt;共享 / 月固定：本条前的当月池内用量 = 池内用量" vertex="1">
+          <mxGeometry height="62" width="240" x="1210" y="948" as="geometry" />
+        </mxCell>
+        <mxCell id="rd-pre" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="加本条前&#xa;「当月池内用量」&#xa;已超过 Q？" vertex="1">
+          <mxGeometry height="88" width="130" x="975" y="1034.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rov-full" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="本条超池 MB = 本条新增流量&#xa;（本条全算超池）" vertex="1">
+          <mxGeometry height="56" width="235" x="725" y="1164.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rd-post" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="加完后&#xa;仍没超 Q？&#xa;（T ≤ Q）" vertex="1">
+          <mxGeometry height="82" width="125" x="1165" y="1037.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rov-zero" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="本条超池 += 0" vertex="1">
+          <mxGeometry height="40" width="140" x="1158" y="1174.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rov-part" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="本条超池 +=（T − Q）&#xa;（只加超出额度的那一段）" vertex="1">
+          <mxGeometry height="56" width="250" x="1340" y="1164.5" as="geometry" />
+        </mxCell>
+        <mxCell id="radd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1" value="③ 流量池「当月超池用量」+= 上文 MB" vertex="1">
+          <mxGeometry height="42" width="300" x="890" y="1264.5" as="geometry" />
+        </mxCell>
+        <mxCell id="raddnote" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#666666;" value="当月池内用量已含本条全部区域内流量；超池只记超出额度部分。月结账单「当月池内用量」应与列表月末值一致" vertex="1">
+          <mxGeometry height="32" width="340" x="890" y="1314.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="本条处理结束" vertex="1">
+          <mxGeometry height="35" width="120" x="980" y="1364.5" as="geometry" />
+        </mxCell>
+        <mxCell id="re1" edge="1" parent="1" source="r0" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;curved=0;" target="r44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2" edge="1" parent="1" source="r44" style="endArrow=block;html=1;curved=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rskip" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3" edge="1" parent="1" source="r44" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;curved=0;" target="rmcc" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re4" edge="1" parent="1" source="rmcc" style="endArrow=block;html=1;curved=0;" target="rout" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re5" edge="1" parent="1" source="rmcc" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;curved=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="rin" value="是">
+          <mxGeometry relative="1" x="-0.2318" as="geometry" />
+        </mxCell>
+        <mxCell id="re6" edge="1" parent="1" source="rin" style="endArrow=block;html=1;curved=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="rsw">
+          <mxGeometry relative="1" x="0.4232" as="geometry" />
+        </mxCell>
+        <mxCell id="re7" edge="1" parent="1" source="rsw" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="rptype" value="是">
+          <mxGeometry relative="1" x="-0.2248" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re8" edge="1" parent="1" source="rsw" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;curved=0;" target="rnoover" value="否">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1223" y="597.5" />
+              <mxPoint x="1223" y="597.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re9a" edge="1" parent="1" source="rptype" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;" target="rq-sh" value="共享 / 月固定">
+          <mxGeometry relative="1" x="-0.4118" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re9b" edge="1" parent="1" source="rptype" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;" target="rq-pre" value="预购">
+          <mxGeometry relative="1" x="-0.4479" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re9c" edge="1" parent="1" source="rq-sh" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="rq-done">
+          <mxGeometry relative="1" x="-0.2784" as="geometry" />
+        </mxCell>
+        <mxCell id="re9d" edge="1" parent="1" source="rq-pre" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rq-done">
+          <mxGeometry relative="1" x="-0.3457" as="geometry" />
+        </mxCell>
+        <mxCell id="re9" edge="1" parent="1" source="rq-done" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="rcum">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re12a" edge="1" parent="1" source="rcum" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="rd-pre">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re12b" edge="1" parent="1" source="rd-pre" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="rov-full" value="是">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="843" y="1078.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re12c" edge="1" parent="1" source="rd-pre" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="rd-post" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re12d" edge="1" parent="1" source="rd-post" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rov-zero" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re12e" edge="1" parent="1" source="rd-post" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="rov-part" value="否">
+          <mxGeometry relative="1" x="-0.3716" as="geometry" />
+        </mxCell>
+        <mxCell id="re12f" edge="1" parent="1" source="rov-full" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="radd">
+          <mxGeometry relative="1" x="-0.3462" as="geometry" />
+        </mxCell>
+        <mxCell id="re12g" edge="1" parent="1" source="rov-zero" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="radd">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1228" y="1249.5" />
+              <mxPoint x="1040" y="1249.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re12h" edge="1" parent="1" source="rov-part" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="radd">
+          <mxGeometry relative="1" x="-0.1739" as="geometry" />
+        </mxCell>
+        <mxCell id="re13" edge="1" parent="1" source="radd" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="rend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re10" edge="1" parent="1" source="rnoover" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;" target="rend">
+          <mxGeometry relative="1" x="0.0387" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="597.5" />
+              <mxPoint x="1620" y="1382" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re11" edge="1" parent="1" source="rout" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;" target="rend">
+          <mxGeometry relative="1" x="-0.0398" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="387.5" />
+              <mxPoint x="1660" y="1382" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qQMV2MXzHZk-n3X7vZD8-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#CCCCCC;align=left;spacingLeft=6;fontSize=11;dashed=1;dashPattern=8 8;" value="账单当月「池外费用」= 当月池外用量 * 池外价格" vertex="1">
+          <mxGeometry height="55" width="260" x="1370" y="257.5" as="geometry" />
+        </mxCell>
+        <mxCell id="qQMV2MXzHZk-n3X7vZD8-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#CCCCCC;align=left;spacingLeft=6;fontSize=11;dashed=1;dashPattern=8 8;" value="共享：池目标区域 = 池内卡片套餐对应的 MCC；&lt;br&gt;预购 / 月固定：池目标区域 = 池漫游配置对应的 MCC" vertex="1">
+          <mxGeometry height="55" width="285" x="1310" y="466.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="month" name="2-月结超池与费用">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="mt" parent="1" style="text;html=1;fontSize=15;fontStyle=1;align=left;" value="2. 月结：从账期内全部会话记录 → 超池费用" vertex="1">
+          <mxGeometry height="30" width="420" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="mall" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" value="取：本流量池 + 本自然月&#xa;所有「应计入本池账单」的卡&#xa;→ 这些卡的全部会话流量记录" vertex="1">
+          <mxGeometry height="60" width="260" x="220" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="msplit" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="MCC 在&#xa;池目标区域内？" vertex="1">
+          <mxGeometry height="70" width="120" x="290" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="mout" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=6;fontSize=11;" value="区域外：把所有「新增流量」相加&#xa;→ 当月池外用量、池外费用" vertex="1">
+          <mxGeometry height="50" width="220" x="480" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="min" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;align=left;spacingLeft=6;fontSize=11;" value="区域内：把所有「新增流量」相加&#xa;→ 固化流量池账单「当月池内用量」&#xa;（应与列表当月「当月池内用量」对账）" vertex="1">
+          <mxGeometry height="58" width="250" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="mform" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" value="池级「当月超池用量」（超量开关须为开）&#xa;共享/月固定：当月池内用量 − 池内总量，负数按 0&#xa;预购：当月池内用量 − 月初还能用的额度，负数按 0" vertex="1">
+          <mxGeometry height="75" width="280" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="mfee1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;spacingLeft=6;fontSize=11;" value="流量池账单&#xa;超池费用 = 当月超池用量 × 超池单价" vertex="1">
+          <mxGeometry height="50" width="240" x="60" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="mbuck" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;fontSize=11;" value="拆到各卡（出账单明细用）&#xa;仅区域内记录，按系统时间先后排队&#xa;共用本月初剩余额度，先来的先占用&#xa;→ 每张卡超池 MB → 流量池内费用" vertex="1">
+          <mxGeometry height="85" width="280" x="360" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="mchk" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;align=left;spacingLeft=6;fontSize=11;" value="对账：&#xa;各卡超池 MB 之和 = 池级当月超池用量&#xa;各卡流量池内费用之和 = 池超池费用" vertex="1">
+          <mxGeometry height="55" width="280" x="360" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="me1" edge="1" parent="1" source="mall" style="endArrow=block;html=1;" target="msplit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me2" edge="1" parent="1" source="msplit" style="endArrow=block;html=1;" target="min" value="内">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me3" edge="1" parent="1" source="msplit" style="endArrow=block;html=1;" target="mout" value="外">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me4" edge="1" parent="1" source="min" style="endArrow=block;html=1;" target="mform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me5" edge="1" parent="1" source="min" style="endArrow=block;html=1;dashed=1;" target="mbuck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me6" edge="1" parent="1" source="mform" style="endArrow=block;html=1;" target="mfee1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me7" edge="1" parent="1" source="mbuck" style="endArrow=block;html=1;" target="mchk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

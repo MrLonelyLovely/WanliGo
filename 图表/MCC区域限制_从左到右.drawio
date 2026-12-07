@@ -1,0 +1,444 @@
+<mxfile host="Electron" compressed="false" pages="5">
+  <diagram id="mcc-overview" name="0-总览">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="MCC 区域限制 — 总览（详见各页签）" vertex="1">
+          <mxGeometry x="40" y="30" width="400" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ov1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="一、套餐配置&#xa;超区域自动停机开关 + MCC 白名单" vertex="1">
+          <mxGeometry x="40" y="160" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ov2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" value="二、CDR 运行时&#xa;MCC 比对 → 批价入明细" vertex="1">
+          <mxGeometry x="330" y="160" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ov3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" value="三、开关开且区域外&#xa;suspend + 邮件告警（不重复）" vertex="1">
+          <mxGeometry x="620" y="160" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ov4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" value="四、账单&#xa;次月月初月账单（非即时扣款）" vertex="1">
+          <mxGeometry x="910" y="160" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ovn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=11;fillColor=#f5f5f5;" value="判定：CDR.MCC vs 套餐目标区域展开的白名单&#xa;账期：话单业务时间；停机/告警：入库后尽快" vertex="1">
+          <mxGeometry x="40" y="250" width="320" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ove1" edge="1" parent="1" source="ov1" target="ov2" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ove2" edge="1" parent="1" source="ov2" target="ov3" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ove3" edge="1" parent="1" source="ov3" target="ov4" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mcc-config" name="1-套餐配置">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cs" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="开始&#xa;套餐管理-新增" vertex="1">
+          <mxGeometry x="40" y="214" width="140" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cq" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="已选择&#xa;报价编号？" vertex="1">
+          <mxGeometry x="240" y="204" width="110" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cshow" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="回显报价（Price Group 表）&#xa;展示开关（默认关）" vertex="1">
+          <mxGeometry x="410" y="214" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cmap" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="允许 MCC = 套餐目标区域&#xa;经主数据 Country/Price Group → MCC[]" vertex="1">
+          <mxGeometry x="680" y="214" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="csave" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="保存时&#xa;开关开启？" vertex="1">
+          <mxGeometry x="1000" y="204" width="110" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cval" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="有目标区域&#xa;且 MCC 非空？" vertex="1">
+          <mxGeometry x="1170" y="200" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cok" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="保存成功" vertex="1">
+          <mxGeometry x="1370" y="216" width="130" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cnote" parent="1" style="text;html=1;align=left;fontSize=10;fillColor=#f5f5f5;rounded=1;spacingLeft=8;" value="仅改报价国家：在用卡规则不变&#xa;套餐修改/续订：新套餐生效日 0 点起用新白名单&#xa;生效前 CDR 按当时套餐判定" vertex="1">
+          <mxGeometry x="410" y="90" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cnosw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="不展示&#xa;超区域自动停机开关" vertex="1">
+          <mxGeometry x="215" y="336" width="160" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cok0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="关：直接保存" vertex="1">
+          <mxGeometry x="990" y="338" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cfail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="禁止提交" vertex="1">
+          <mxGeometry x="1185" y="338" width="110" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ce1" edge="1" parent="1" source="cs" target="cq" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce3" edge="1" parent="1" source="cq" target="cshow" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce2" edge="1" parent="1" source="cq" target="cnosw" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce4" edge="1" parent="1" source="cshow" target="cmap" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce5" edge="1" parent="1" source="cmap" target="csave" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce7" edge="1" parent="1" source="csave" target="cval" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" value="开">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce6" edge="1" parent="1" source="csave" target="cok0" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" value="关">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce9" edge="1" parent="1" source="cval" target="cok" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce8" edge="1" parent="1" source="cval" target="cfail" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce11" edge="1" parent="1" source="cnosw" target="cok" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="430" />
+              <mxPoint x="1435" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce10" edge="1" parent="1" source="cok0" target="cok" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1055" y="460" />
+              <mxPoint x="1435" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mcc-cdr" name="2-CDR运行时">
+    <mxGraphModel dx="1729" dy="964" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rs" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="CDR 入库" vertex="1">
+          <mxGeometry height="48" width="120" x="40" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="可计费 CDR&lt;br&gt;（数据用量 &amp;gt; 0）？" vertex="1">
+          <mxGeometry height="78" width="150" x="210" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="rpkg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="取 ICCID 当时生效套餐&lt;br&gt;展开 MCC + MNC 白名单" vertex="1">
+          <mxGeometry height="52" width="220" x="410" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="rmcc" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="CDR.MCC + MNC&lt;br&gt;∈ 白名单？" vertex="1">
+          <mxGeometry height="78" width="130" x="680" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="rend" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="结束&#xa;（次月月初进月账单）" vertex="1">
+          <mxGeometry height="52" width="160" x="1560" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="rskip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="不参与区域判定" vertex="1">
+          <mxGeometry height="44" width="140" x="215" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="rsw" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="「超区域自动&lt;br&gt;停机开关」开启？" vertex="1">
+          <mxGeometry height="72" width="130" x="680" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="rsus" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="已因超区域&#xa;suspend？" vertex="1">
+          <mxGeometry height="78" width="140" x="860" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="rnodup" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="不二次 suspend；&lt;br&gt;不重复邮件告警" vertex="1">
+          <mxGeometry height="52" width="160" x="1050" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="rclose" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="不停机；&lt;br&gt;不发邮件告警" vertex="1">
+          <mxGeometry height="48" width="140" x="675" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-3" edge="1" parent="1" source="raction" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nBLo60V6Mxpz96mzS2nh-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="raction" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="立即下发 suspend" vertex="1">
+          <mxGeometry height="52" width="120" x="870" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="sZqteY6XUKktUG-BG8cG-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="立即发送邮件告警（首次）" vertex="1">
+          <mxGeometry height="52" width="180" x="1175" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="re1" edge="1" parent="1" source="rs" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="r0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3" edge="1" parent="1" source="r0" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rpkg" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2" edge="1" parent="1" source="r0" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rskip" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re4" edge="1" parent="1" source="rpkg" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rmcc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re5" edge="1" parent="1" source="rmcc" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rend" value="是">
+          <mxGeometry relative="1" x="-0.78" as="geometry" />
+        </mxCell>
+        <mxCell id="re6" edge="1" parent="1" source="rmcc" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rsw" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re10" edge="1" parent="1" source="rsw" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rsus" value="开">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re9" edge="1" parent="1" source="rsw" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rclose" value="关">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re11" edge="1" parent="1" source="rsus" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rnodup" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re12" edge="1" parent="1" source="rsus" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="raction" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sZqteY6XUKktUG-BG8cG-5" edge="1" parent="1" source="sZqteY6XUKktUG-BG8cG-1" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="sZqteY6XUKktUG-BG8cG-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sZqteY6XUKktUG-BG8cG-6" edge="1" parent="1" source="sZqteY6XUKktUG-BG8cG-4" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;dashed=1;" target="rend">
+          <mxGeometry relative="1" x="-0.251" as="geometry">
+            <mxPoint x="1415" y="420" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re16" edge="1" parent="1" source="rskip" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rend">
+          <mxGeometry relative="1" x="0.0657" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="480" />
+              <mxPoint x="1640" y="480" />
+            </Array>
+            <mxPoint x="219.99999999999977" y="313" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re13" edge="1" parent="1" source="sZqteY6XUKktUG-BG8cG-4" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;dashed=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rend">
+          <mxGeometry relative="1" x="0.096" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="420" />
+            </Array>
+            <mxPoint x="679.9999999999995" y="439.0000000000002" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re14" edge="1" parent="1" source="rnodup" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="rend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-1" edge="1" parent="1" source="rclose" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;labelBackgroundColor=#ffffff;fontSize=11;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="rend" value="">
+          <mxGeometry relative="1" x="-0.216" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="500" />
+              <mxPoint x="1640" y="500" />
+            </Array>
+            <mxPoint x="745" y="439" as="sourcePoint" />
+            <mxPoint x="1640" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sZqteY6XUKktUG-BG8cG-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="设备管理-ICCID-操作日志中&lt;br&gt;写入「超区域停机」记录" vertex="1">
+          <mxGeometry height="52" width="180" x="1410" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-4" edge="1" parent="1" source="nBLo60V6Mxpz96mzS2nh-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="sZqteY6XUKktUG-BG8cG-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-5" connectable="0" parent="nBLo60V6Mxpz96mzS2nh-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="是" vertex="1">
+          <mxGeometry relative="1" x="-0.253" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-7" edge="1" parent="1" source="nBLo60V6Mxpz96mzS2nh-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="sZqteY6XUKktUG-BG8cG-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-8" connectable="0" parent="nBLo60V6Mxpz96mzS2nh-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="停机失败" vertex="1">
+          <mxGeometry relative="1" x="-0.6487" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBLo60V6Mxpz96mzS2nh-2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="停机成功？" vertex="1">
+          <mxGeometry height="78" width="90" x="1030" y="381" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mcc-delay" name="3-CDR延迟与suspend后">
+    <mxGraphModel dx="1458" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dt" parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=left;" value="CDR 延迟：判定依赖入库；须先有区域外用量才能 suspend" vertex="1">
+          <mxGeometry height="28" width="620" x="40" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="① 区域外真实使用流量" vertex="1">
+          <mxGeometry height="44" width="200" x="40" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="② 运营商生成 CDR（业务时间）" vertex="1">
+          <mxGeometry height="44" width="200" x="280" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="③ CDR 到达并入库" vertex="1">
+          <mxGeometry height="44" width="200" x="520" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1" value="④ 首条区域外：suspend + 邮件（开关开）" vertex="1">
+          <mxGeometry height="48" width="280" x="760" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="⑤ 停机生效（可略晚于④）" vertex="1">
+          <mxGeometry height="44" width="200" x="1080" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="⑥ 同段区域外迟到 CDR 陆续入库" vertex="1">
+          <mxGeometry height="44" width="240" x="1320" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="dl" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="平台已因超区域&#xa;suspend，且本条&#xa;入库晚于该时刻？" vertex="1">
+          <mxGeometry height="88" width="160" x="1600" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="da" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=10;" value="仍记录这部份的用量&lt;br&gt;不因超区域二次 suspend&lt;br&gt;不重复邮件告警" vertex="1">
+          <mxGeometry height="58" width="180" x="1820" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="dend" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="用量归集；次月月初月账单" vertex="1">
+          <mxGeometry height="48" width="180" x="2050" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=10;" value="按 CDR 入库主流程处理&lt;br&gt;MCC 白名单比对 → 套内/套外归集&lt;br&gt;开关开且区域外 → 首次 suspend / 邮件" vertex="1">
+          <mxGeometry height="62" width="230" x="1565" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="dpay" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=10;fillColor=#f5f5f5;" value="Pre-Pay 达量停机 vs 超区域：先到先 suspend&#xa;操作日志区分停机原因；复机后区域外再用=新事件" vertex="1">
+          <mxGeometry height="52" width="280" x="60" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="de1" edge="1" parent="1" source="d1" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de2" edge="1" parent="1" source="d2" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de3" edge="1" parent="1" source="d3" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de4" edge="1" parent="1" source="d4" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="d5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de5" edge="1" parent="1" source="d5" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="d6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de6" edge="1" parent="1" source="d6" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="dl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de7" edge="1" parent="1" source="dl" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="da" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de8" edge="1" parent="1" source="dl" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="db" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de9" edge="1" parent="1" source="da" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="dend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de10" edge="1" parent="1" source="db" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;" target="dend">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2140" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="TG3LF-kYCC8RP0pG90EI" name="废稿">
+    <mxGraphModel dx="1414" dy="912" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="3000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="CDR 入库" vertex="1">
+          <mxGeometry height="48" width="120" x="530" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="可计费 CDR&lt;br&gt;（数据用量 &amp;gt; 0）？" vertex="1">
+          <mxGeometry height="78" width="150" x="515" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="不参与区域判定" vertex="1">
+          <mxGeometry height="44" width="140" x="755" y="557" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="取 ICCID 当时生效套餐&#xa;展开 MCC 白名单" vertex="1">
+          <mxGeometry height="52" width="220" x="480" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="CDR.MCC&#xa;∈ 白名单？" vertex="1">
+          <mxGeometry height="78" width="130" x="525" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="（月账单 - 用量明细 中）&lt;br&gt;（次月月结时）用量归属 = 区域内" vertex="1">
+          <mxGeometry height="52" width="180" x="500" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="（月账单 - 用量明细 中）&lt;br&gt;（次月月结时）用量归属 = 区域外" vertex="1">
+          <mxGeometry height="52" width="180" x="730" y="743" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-8" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="「超区域自动&lt;br&gt;停机开关」开启？" vertex="1">
+          <mxGeometry height="72" width="130" x="755" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" value="不停机；&lt;br&gt;不发邮件告警" vertex="1">
+          <mxGeometry height="48" width="140" x="950" y="842" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-10" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="已因超区域&#xa;suspend？" vertex="1">
+          <mxGeometry height="78" width="140" x="750" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="不二次 suspend；&lt;br&gt;不重复邮件告警" vertex="1">
+          <mxGeometry height="52" width="160" x="940" y="953" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="下发 suspend；&lt;br&gt;发送邮件告警（首次）" vertex="1">
+          <mxGeometry height="52" width="180" x="730" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="结束&#xa;（次月月初进月账单）" vertex="1">
+          <mxGeometry height="52" width="160" x="740" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=10;fillColor=#f5f5f5;strokeColor=#cccccc;dashed=1;" value="&lt;br&gt;金额在次月月初由月账单/账单明细汇总（如套餐内/套餐外流量费用）；非入库即时扣款。" vertex="1">
+          <mxGeometry height="72" width="330" x="800" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-15" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-1" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="aFxU6dgiNSoQdMfo-ep0-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-16" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-2" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" target="aFxU6dgiNSoQdMfo-ep0-3" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-17" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-2" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="aFxU6dgiNSoQdMfo-ep0-4" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-18" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-4" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="aFxU6dgiNSoQdMfo-ep0-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-19" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-5" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="aFxU6dgiNSoQdMfo-ep0-6" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-20" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-5" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="aFxU6dgiNSoQdMfo-ep0-7" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-21" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-6" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="aFxU6dgiNSoQdMfo-ep0-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-22" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-7" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="aFxU6dgiNSoQdMfo-ep0-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-23" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-8" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="aFxU6dgiNSoQdMfo-ep0-9" value="关">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-24" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-8" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="aFxU6dgiNSoQdMfo-ep0-10" value="开">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-25" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-10" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="aFxU6dgiNSoQdMfo-ep0-11" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-26" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-10" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="aFxU6dgiNSoQdMfo-ep0-12" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-27" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-9" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="aFxU6dgiNSoQdMfo-ep0-13">
+          <mxGeometry relative="1" x="0.1139" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="866" />
+              <mxPoint x="1130" y="1176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-28" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-11" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="aFxU6dgiNSoQdMfo-ep0-13">
+          <mxGeometry relative="1" x="0.0018" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-29" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-12" style="endArrow=block;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="aFxU6dgiNSoQdMfo-ep0-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aFxU6dgiNSoQdMfo-ep0-30" edge="1" parent="1" source="aFxU6dgiNSoQdMfo-ep0-3" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="aFxU6dgiNSoQdMfo-ep0-13">
+          <mxGeometry relative="1" x="0.697" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="579" />
+              <mxPoint x="1160" y="1176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

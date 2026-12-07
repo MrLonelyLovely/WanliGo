@@ -34,6 +34,17 @@ const packageCustomerPidMap = {
   "深圳博观智联科技有限公司": "C2119088776"
 };
 
+const volumeRuleCategories = ["到期类", "用量类", "超区域类"];
+
+const volumeAlertRules = [
+  { id: 1, customerName: "万利通信技术（深圳）有限公司", targetName: "Trial_Z7_PREPAY_091203", ruleName: "参数规则", kind: "定期流量池", ruleCategory: "到期类", pushMethod: "邮箱", pushAddress: "hale.shen@wirelesslogic.com;tiger.zuo@wirelesslogic.com", alertValue: "1天", enabled: true },
+  { id: 2, customerName: "万利通信技术（深圳）有限公司", targetName: "Monthly_PAYG", ruleName: "流量池", kind: "套餐", ruleCategory: "到期类", pushMethod: "邮箱", pushAddress: "hale.shen@wirelesslogic.com;tiger.zuo@wirelesslogic.com", alertValue: "23天", enabled: true },
+  { id: 3, customerName: "中亿（深圳）信息科技有限公司", targetName: "Trial_Z7_PREPAY_091203", ruleName: "参数规则", kind: "定期流量池", ruleCategory: "到期类", pushMethod: "邮箱", pushAddress: "meganf@wirelesslogic.com", alertValue: "12%", enabled: true },
+  { id: 4, customerName: "中亿（深圳）信息科技有限公司", targetName: "Trial_Z7_PREPAY_091203", ruleName: "达量1M", kind: "套餐", ruleCategory: "用量类", pushMethod: "邮箱", pushAddress: "meganf@wirelesslogic.com", alertValue: "1MB", enabled: false },
+  { id: 5, customerName: "7BIT LIMITED", targetName: "2143/Manx Telecom", ruleName: "参数规则", kind: "定期流量池", ruleCategory: "到期类", pushMethod: "邮箱", pushAddress: "jhutto@wirelesslogic.com", alertValue: "12%", enabled: true },
+  { id: 6, customerName: "7BIT LIMITED", targetName: "Arqia - Z5", ruleName: "参数规则", kind: "定期流量池", ruleCategory: "用量类", pushMethod: "邮箱", pushAddress: "jhutto@wirelesslogic.com", alertValue: "90%", enabled: true }
+];
+
 const customerOptions = [
   "万利通信技术（深圳）有限公司",
   "7BIT LIMITED",
@@ -146,17 +157,17 @@ const roamingConfigs = [
 ];
 
 const dataPools = [
-  { id: 1, poolName: "Ingeno UK Pool", customerName: "Ingoo Holding Limited", poolType: "共享流量池", packageTemplate: "BRTV_Fixed_250901", totalQuota: "51.69 GB", inPoolUsage: "0 MB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "52858.8 MB", usedCards: 810, totalCards: 3030, status: "开启", overageEnabled: true, remark: "测试流量池", createdAt: "2026-04-08 10:12:01" },
-  { id: 2, poolName: "共享池", customerName: "Ingoo Holding Limited", poolType: "共享流量池", packageTemplate: "BRTV_Fixed_250901", totalQuota: "35.688 GB", inPoolUsage: "0 MB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "36640.56 MB", usedCards: 630, totalCards: 3000, status: "开启", overageEnabled: true, remark: "测试", createdAt: "2026-06-10 17:41:13" },
-  { id: 3, poolName: "移远测试池", customerName: "万利通信技术（深圳）有限公司", poolType: "预购流量池", packageTemplate: "Trial_Z1_PAYG_250917", totalQuota: "1 TB", inPoolUsage: "N/A", monthlyOverPoolUsage: "N/A", monthlyOverUsage: "N/A", monthlyRemaining: "1868 MB", usedCards: 0, totalCards: null, status: "开启", overageEnabled: false, remark: "移远测试池", createdAt: "2026-06-04 14:00:24", contractMonths: 24 },
-  { id: 4, poolName: "test池", customerName: "万利通信技术（深圳）有限公司", poolType: "共享流量池", packageTemplate: "WLC_Z5_Fixed_260325", totalQuota: "0.15 GB", inPoolUsage: "0 MB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "153.6 MB", usedCards: 10, totalCards: 3000, status: "开启", overageEnabled: false, remark: "test流量池", createdAt: "2026-07-21 19:32:00" },
-  { id: 5, poolName: "共享-Fixed", customerName: "万利通信技术（深圳）有限公司", poolType: "共享流量池", packageTemplate: "Monthly Fixed_null_2026-04-17", totalQuota: "0 GB", inPoolUsage: "N/A", monthlyOverPoolUsage: "N/A", monthlyOverUsage: "N/A", monthlyRemaining: "0 MB", usedCards: 0, totalCards: 1000, status: "关闭", overageEnabled: false, remark: "", createdAt: "2026-08-20 10:22:01" },
-  { id: 6, poolName: "eSim测试池", customerName: "万利通信技术（深圳）有限公司", poolType: "共享流量池", packageTemplate: "WLC_Z5_Fixed_260325", totalQuota: "2 GB", inPoolUsage: "180 MB", monthlyOverPoolUsage: "12 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "1868 MB", usedCards: 1, totalCards: null, status: "开启", overageEnabled: true, remark: "eSim测试池", createdAt: "2026-08-11 14:03:04" },
-  { id: 7, poolName: "预购-APAC池", customerName: "Ingoo Holding Limited", poolType: "预购流量池", packageTemplate: "APAC_POSTPAID_Z1", totalQuota: "500 GB", inPoolUsage: "120 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "8 MB", monthlyRemaining: "380 GB", usedCards: 26, totalCards: null, status: "开启", overageEnabled: true, remark: "APAC预购池", createdAt: "2026-03-15 09:20:00", contractMonths: 12, pendingRenewal: { totalQuota: "800 GB", contractMonths: 24 } },
-  { id: 8, poolName: "预购-EU池", customerName: "万利通信技术（深圳）有限公司", poolType: "预购流量池", packageTemplate: "WanliGO_EU27", totalQuota: "2 TB", inPoolUsage: "86 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "1962 GB", usedCards: 18, totalCards: null, status: "开启", overageEnabled: false, remark: "欧洲预购池", createdAt: "2026-05-20 11:08:33", contractMonths: 24 },
-  { id: 9, poolName: "预购-Arqia池", customerName: "中亿（深圳）信息科技有限公司", poolType: "预购流量池", packageTemplate: "Arqia Z5", totalQuota: "800 GB", inPoolUsage: "210 GB", monthlyOverPoolUsage: "16 MB", monthlyOverUsage: "2 MB", monthlyRemaining: "590 GB", usedCards: 40, totalCards: null, status: "开启", overageEnabled: true, remark: "拉美预购池", createdAt: "2026-01-10 16:45:00", contractMonths: 36 },
-  { id: 10, poolName: "预购-2143池", customerName: "万利通信技术（深圳）有限公司", poolType: "预购流量池", packageTemplate: "2143", totalQuota: "100 GB", inPoolUsage: "12 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "88 GB", usedCards: 5, totalCards: null, status: "关闭", overageEnabled: false, remark: "短合约预购池", createdAt: "2026-08-01 08:30:00", contractMonths: 6 },
-  { id: 11, poolName: "月固定-欧洲池", customerName: "万利通信技术（深圳）有限公司", poolType: MONTHLY_FIXED_POOL_TYPE, packageTemplate: "WanliGO_EU27", totalQuota: "600 GB", monthlyFixedQuota: "600 GB", inPoolUsage: "182 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "1.5 GB", monthlyRemaining: "418 GB", usedCards: 6, totalCards: null, status: "开启", overageEnabled: true, remark: "每月固定容量，月初重置", createdAt: "2026-09-01 00:00:00", contractMonths: 24, poolCapacityFee: 3600, poolCapacityFeeCurrency: "CNY", poolCardMonthlyFee: 8, poolCardMonthlyFeeCurrency: "CNY", billingCycle: "2026-11" }
+  { id: 1, poolName: "Ingeno UK Pool", customerName: "Ingoo Holding Limited", poolType: "共享流量池", packageTemplate: "BRTV_Fixed_250901", totalQuota: "51.69 GB", inPoolUsage: "0 MB", monthlyInPoolUsage: "0 MB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "52858.8 MB", usedCards: 810, totalCards: 3030, status: "开启", overageEnabled: true, remark: "测试流量池", createdAt: "2026-04-08 10:12:01" },
+  { id: 2, poolName: "共享池", customerName: "Ingoo Holding Limited", poolType: "共享流量池", packageTemplate: "BRTV_Fixed_250901", totalQuota: "35.688 GB", inPoolUsage: "0 MB", monthlyInPoolUsage: "0 MB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "36640.56 MB", usedCards: 630, totalCards: 3000, status: "开启", overageEnabled: true, remark: "测试", createdAt: "2026-06-10 17:41:13" },
+  { id: 3, poolName: "移远测试池", customerName: "万利通信技术（深圳）有限公司", poolType: "预购流量池", packageTemplate: "Trial_Z1_PAYG_250917", totalQuota: "1 TB", inPoolUsage: "N/A", monthlyInPoolUsage: "N/A", monthlyOverPoolUsage: "N/A", monthlyOverUsage: "N/A", monthlyRemaining: "1868 MB", usedCards: 0, totalCards: null, status: "开启", overageEnabled: false, remark: "移远测试池", createdAt: "2026-06-04 14:00:24", contractMonths: 24 },
+  { id: 4, poolName: "test池", customerName: "万利通信技术（深圳）有限公司", poolType: "共享流量池", packageTemplate: "WLC_Z5_Fixed_260325", totalQuota: "0.15 GB", inPoolUsage: "0 MB", monthlyInPoolUsage: "0 MB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "153.6 MB", usedCards: 10, totalCards: 3000, status: "开启", overageEnabled: false, remark: "test流量池", createdAt: "2026-07-21 19:32:00" },
+  { id: 5, poolName: "共享-Fixed", customerName: "万利通信技术（深圳）有限公司", poolType: "共享流量池", packageTemplate: "Monthly Fixed_null_2026-04-17", totalQuota: "0 GB", inPoolUsage: "N/A", monthlyInPoolUsage: "N/A", monthlyOverPoolUsage: "N/A", monthlyOverUsage: "N/A", monthlyRemaining: "0 MB", usedCards: 0, totalCards: 1000, status: "关闭", overageEnabled: false, remark: "", createdAt: "2026-08-20 10:22:01" },
+  { id: 6, poolName: "eSim测试池", customerName: "万利通信技术（深圳）有限公司", poolType: "共享流量池", packageTemplate: "WLC_Z5_Fixed_260325", totalQuota: "2 GB", inPoolUsage: "180 MB", monthlyInPoolUsage: "180 MB", monthlyOverPoolUsage: "12 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "1868 MB", usedCards: 1, totalCards: null, status: "开启", overageEnabled: true, remark: "eSim测试池", createdAt: "2026-08-11 14:03:04" },
+  { id: 7, poolName: "预购-APAC池", customerName: "Ingoo Holding Limited", poolType: "预购流量池", packageTemplate: "APAC_POSTPAID_Z1", totalQuota: "500 GB", inPoolUsage: "120 GB", monthlyInPoolUsage: "20 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "8 MB", monthlyRemaining: "380 GB", usedCards: 26, totalCards: null, status: "开启", overageEnabled: true, remark: "APAC预购池", createdAt: "2026-03-15 09:20:00", contractMonths: 12, pendingRenewal: { totalQuota: "800 GB", contractMonths: 24 } },
+  { id: 8, poolName: "预购-EU池", customerName: "万利通信技术（深圳）有限公司", poolType: "预购流量池", packageTemplate: "WanliGO_EU27", totalQuota: "2 TB", inPoolUsage: "86 GB", monthlyInPoolUsage: "12 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "1962 GB", usedCards: 18, totalCards: null, status: "开启", overageEnabled: false, remark: "欧洲预购池", createdAt: "2026-05-20 11:08:33", contractMonths: 24 },
+  { id: 9, poolName: "预购-Arqia池", customerName: "中亿（深圳）信息科技有限公司", poolType: "预购流量池", packageTemplate: "Arqia Z5", totalQuota: "800 GB", inPoolUsage: "210 GB", monthlyInPoolUsage: "35 GB", monthlyOverPoolUsage: "16 MB", monthlyOverUsage: "2 MB", monthlyRemaining: "590 GB", usedCards: 40, totalCards: null, status: "开启", overageEnabled: true, remark: "拉美预购池", createdAt: "2026-01-10 16:45:00", contractMonths: 36 },
+  { id: 10, poolName: "预购-2143池", customerName: "万利通信技术（深圳）有限公司", poolType: "预购流量池", packageTemplate: "2143", totalQuota: "100 GB", inPoolUsage: "12 GB", monthlyInPoolUsage: "4 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "0 MB", monthlyRemaining: "88 GB", usedCards: 5, totalCards: null, status: "关闭", overageEnabled: false, remark: "短合约预购池", createdAt: "2026-08-01 08:30:00", contractMonths: 6 },
+  { id: 11, poolName: "月固定-欧洲池", customerName: "万利通信技术（深圳）有限公司", poolType: MONTHLY_FIXED_POOL_TYPE, packageTemplate: "WanliGO_EU27", totalQuota: "600 GB", monthlyFixedQuota: "600 GB", inPoolUsage: "182 GB", monthlyInPoolUsage: "182 GB", monthlyOverPoolUsage: "0 MB", monthlyOverUsage: "1.5 GB", monthlyRemaining: "418 GB", usedCards: 6, totalCards: null, status: "开启", overageEnabled: true, remark: "每月固定容量，月初重置", createdAt: "2026-09-01 00:00:00", contractMonths: 24, poolCapacityFee: 3600, poolCapacityFeeCurrency: "CNY", poolCardMonthlyFee: 8, poolCardMonthlyFeeCurrency: "CNY", billingCycle: "2026-11" }
 ];
 
 const dataPoolHistories = [
@@ -1471,7 +1482,12 @@ function findManagedCard(iccid) {
   return packageRenewals.find((item) => item.iccid === iccid);
 }
 
-const deviceOperationActionIds = { cancel: 3 };
+const deviceOperationActionIds = {
+  cancel: 3,
+  retention: 4,
+  suspend: 5,
+  "Out-of-region Suspension": 6
+};
 
 function getDeviceOperationActionId(action) {
   if (!deviceOperationActionIds[action]) {
@@ -2245,6 +2261,22 @@ const deviceOperationLogs = [
     action: "retention",
     content: "主动申请停机保号",
     result: "停机保号失败"
+  },
+  {
+    iccid: "89860404112026062805",
+    operatedAt: "2026-12-03 10:26:59",
+    operator: "admin",
+    action: "Out-of-region Suspension",
+    content: "超区域自动停机",
+    result: "超区域停机成功"
+  },
+  {
+    iccid: DEMO_DEVICE_ICCID,
+    operatedAt: "2026-11-20 14:08:33",
+    operator: "系统",
+    action: "suspend",
+    content: "超区域自动停机（MCC 520，非套餐目标区域）",
+    result: "停机成功"
   }
 ]
   .map((row) => finalizeRetentionDeviceOperationLogRow(row))
@@ -2322,6 +2354,14 @@ function billCardCountsInPool(card) {
   return card.poolName !== "—" && card.presence !== "active test";
 }
 
+/** 账单明细：月固定流量池内、当月有用量的单卡池卡月费；其余为 0。 */
+function getBillDetailPoolCardMonthlyFee(card, pool) {
+  if (!pool || !isMonthlyFixedPoolType(pool.type)) return 0;
+  const usageMb = (card.inMb || 0) + (card.outMb || 0);
+  if (usageMb <= 0) return 0;
+  return Number(pool.poolCardMonthlyFee || 0);
+}
+
 function getBillPoolFigures(pool) {
   const cards = billDetailCards.filter((card) => card.poolName === pool.name && billCardCountsInPool(card));
   const inRegion = cards.reduce((total, card) => total + card.inMb, 0);
@@ -2385,7 +2425,7 @@ const monthlyBills = [
 ];
 
 const state = {
-  module: "retention",
+  module: "dataPool",
   page: 1,
   pageSize: 10,
   filters: {
@@ -2408,7 +2448,8 @@ const state = {
     usageDetail: {},
     cardCancel: {},
     retention: {},
-    monthlyExpiringCards: {}
+    monthlyExpiringCards: {},
+    volumeRules: {}
   },
   smsCreatedAtSort: "desc",
   selectedBlacklist: new Set(),
@@ -2416,6 +2457,7 @@ const state = {
   selectedPackageRenewalAudits: new Set(),
   selectedCardCancelAudits: new Set(),
   selectedPackageQuotes: new Set(),
+  selectedVolumeRules: new Set(),
   selectedDataPoolCards: new Set(),
   selectedBillNo: null,
   selectedPoolName: "",
@@ -2516,6 +2558,11 @@ const moduleMeta = {
     desc: "批量申请停机保号，次月 1 日生效；客户侧须满足一年限制，无需审核。",
     parent: "服务设备"
   },
+  volumeRules: {
+    title: "达量规则",
+    desc: "按客户与套餐/流量池配置用量、到期等达量告警与推送规则。",
+    parent: "服务设备"
+  },
   monthlyBill: {
     title: "月账单",
     desc: "查看客户月度账单费用。",
@@ -2555,6 +2602,7 @@ function bindGlobalEvents() {
       state.selectedBlacklist.clear();
       state.selectedPackageRenewalAudits.clear();
       state.selectedPackageQuotes.clear();
+      state.selectedVolumeRules.clear();
       state.selectedDataPoolCards.clear();
       if (state.module === "device") {
         state.deviceTab = "device";
@@ -2795,6 +2843,17 @@ function renderFilter() {
             <input type="date" name="endDate" value="${filters.endDate || ""}">
           </div>
         </label>
+        ${commonActions}
+      </form>
+    `;
+  }
+
+  if (state.module === "volumeRules") {
+    const filters = state.filters.volumeRules;
+    filterCard.innerHTML = `
+      <form id="filterForm" class="filter-grid volume-rules-filter">
+        ${fieldInput("规则名称", "ruleName", filters.ruleName)}
+        ${fieldSelect("规则类型", "ruleCategory", volumeRuleCategories, filters.ruleCategory)}
         ${commonActions}
       </form>
     `;
@@ -3239,6 +3298,27 @@ function renderToolbar() {
     $("#retentionLogBtn").addEventListener("click", () => openRetentionLogModal());
   }
 
+  if (state.module === "volumeRules") {
+    toolbar.innerHTML = `
+      <button class="btn primary" id="newVolumeRuleBtn">+ 新增</button>
+      <button class="btn success" id="editVolumeRuleBtn">修改</button>
+      <button class="btn danger" id="deleteVolumeRuleBtn">删除</button>
+    `;
+    $("#newVolumeRuleBtn").addEventListener("click", () => openVolumeRuleFormModal());
+    $("#editVolumeRuleBtn").addEventListener("click", () => {
+      if (state.selectedVolumeRules.size !== 1) {
+        showToast(state.selectedVolumeRules.size ? "请只选择一条规则进行修改" : "请先选择需要修改的规则");
+        return;
+      }
+      const id = [...state.selectedVolumeRules][0];
+      const row = volumeAlertRules.find((item) => item.id === id);
+      if (row) openVolumeRuleFormModal(row);
+    });
+    $("#deleteVolumeRuleBtn").addEventListener("click", () => {
+      showToast(state.selectedVolumeRules.size ? "删除达量规则" : "请先选择需要删除的规则");
+    });
+  }
+
   if (state.module === "monthlyExpiringCards") {
     const total = getFilteredRows().length;
     toolbar.innerHTML = `
@@ -3422,6 +3502,7 @@ function renderTable() {
   if (table) {
     table.classList.toggle("data-pool-table", state.module === "dataPool");
     table.classList.toggle("data-pool-cards-table", state.module === "dataPoolCards" && !historyView);
+    table.classList.toggle("volume-rules-table", state.module === "volumeRules");
   }
 
   renderSmsStatsRow();
@@ -3459,6 +3540,7 @@ function renderTable() {
   if (state.module === "packageRenewalAudit") renderPackageRenewalAuditTable(pageRows);
   if (state.module === "cardCancel") renderCardCancelTable(pageRows);
   if (state.module === "retention") renderRetentionTable(pageRows);
+  if (state.module === "volumeRules") renderVolumeRulesTable(pageRows);
   if (state.module === "packageQuote") renderPackageQuoteTable(pageRows);
   if (state.module === "packageRemainingQuota") renderPackageRemainingQuotaTable(pageRows);
   if (state.module === "dataPool") renderDataPoolTable(pageRows);
@@ -3653,6 +3735,12 @@ function getFilteredRows() {
     }).sort((a, b) => b.applyAt.localeCompare(a.applyAt));
   }
 
+  if (state.module === "volumeRules") {
+    const filters = state.filters.volumeRules;
+    return volumeAlertRules.filter((row) => includes(row.ruleName, filters.ruleName)
+      && matchExact(row.ruleCategory, filters.ruleCategory));
+  }
+
   if (state.module === "retention") {
     const filters = state.filters.retention;
     const sessionCustomer = getCustomerNameForSessionOperator(getCardCancelSessionOperator());
@@ -3833,6 +3921,7 @@ function getFilteredRows() {
         customerName: bill.customerName,
         poolInsideFee: 0,
         poolOutsideFee: pool ? row.outMb * pool.outPrice : 0,
+        poolCardMonthlyFee: getBillDetailPoolCardMonthlyFee(row, pool),
         monthlyFlowUsage: row.inMb + row.outMb
       };
     })
@@ -4357,6 +4446,7 @@ function renderBillDetailTable(rows) {
       <th>流量池外费用</th>
       <th>月租费</th>
       <th>套餐费用</th>
+      <th>池卡月费</th>
       <th>短信费用</th>
       <th>充值费用</th>
       <th>卡激活日期</th>
@@ -4367,7 +4457,8 @@ function renderBillDetailTable(rows) {
   `;
   $("#tableBody").innerHTML = rows.length ? rows.map((row) => {
     const packageFee = row.packageFee || 0;
-    const totalFee = row.packageFlowFee + row.packageOutsideFee + row.poolInsideFee + row.poolOutsideFee + row.monthlyRent + packageFee + row.smsFee + row.rechargeFee;
+    const poolCardMonthlyFee = row.poolCardMonthlyFee || 0;
+    const totalFee = row.packageFlowFee + row.packageOutsideFee + row.poolInsideFee + row.poolOutsideFee + row.monthlyRent + packageFee + poolCardMonthlyFee + row.smsFee + row.rechargeFee;
     return `
       <tr>
         <td>${row.customerId}</td>
@@ -4385,6 +4476,7 @@ function renderBillDetailTable(rows) {
         <td>${formatNumber(row.poolOutsideFee)}</td>
         <td>${formatNumber(row.monthlyRent)}</td>
         <td>${formatNumber(packageFee)}</td>
+        <td>${formatNumber(poolCardMonthlyFee)}</td>
         <td>${formatNumber(row.smsFee)}</td>
         <td>${formatNumber(row.rechargeFee)}</td>
         <td>${row.activationDate}</td>
@@ -4393,7 +4485,7 @@ function renderBillDetailTable(rows) {
         <td class="text-danger">${formatNumber(totalFee)}</td>
       </tr>
     `;
-  }).join("") : emptyRow(21);
+  }).join("") : emptyRow(22);
 }
 
 function renderTemplateTable(rows) {
@@ -4669,6 +4761,21 @@ function renderDataPoolSwitch(checked, dataset) {
   return `<label class="switch"><input type="checkbox" ${checked ? "checked" : ""} ${dataset}><span class="slider"></span></label>`;
 }
 
+/** 列表「当月池内用量」：共享/月固定与池内用量一致；预购为本月区域内累计（与账单 U_m 口径一致）。 */
+function formatDataPoolMonthlyInPoolUsage(row) {
+  if (row.monthlyInPoolUsage != null && row.monthlyInPoolUsage !== "") {
+    return row.monthlyInPoolUsage;
+  }
+  const raw = row.inPoolUsage;
+  if (raw === "N/A" || raw === "-" || raw == null || raw === "") {
+    return raw === "N/A" ? "N/A" : (raw || "-");
+  }
+  if (row.poolType === "预购流量池") {
+    return "0 MB";
+  }
+  return raw;
+}
+
 function renderDataPoolTable(rows) {
   $("#tableHead").innerHTML = `
     <tr>
@@ -4679,6 +4786,7 @@ function renderDataPoolTable(rows) {
       <th>套餐/漫游配置</th>
       <th>池内总量</th>
       <th>池内用量</th>
+      <th>当月池内用量</th>
       <th>当月超池用量</th>
       <th>当月池外用量</th>
       <th>当月剩余池内用量</th>
@@ -4700,6 +4808,7 @@ function renderDataPoolTable(rows) {
       <td class="content-cell" title="${escapeAttr(row.packageTemplate)}">${row.packageTemplate}</td>
       <td>${row.totalQuota}</td>
       <td>${row.inPoolUsage}</td>
+      <td>${formatDataPoolMonthlyInPoolUsage(row)}</td>
       <td>${row.monthlyOverPoolUsage}</td>
       <td>${row.monthlyOverUsage}</td>
       <td>${row.monthlyRemaining}</td>
@@ -4716,7 +4825,7 @@ function renderDataPoolTable(rows) {
         </div>
       </td>
     </tr>
-  `).join("") : emptyRow(17);
+  `).join("") : emptyRow(18);
 
   $$("[data-data-pool-status]").forEach((input) => {
     input.addEventListener("change", () => {
@@ -6700,6 +6809,357 @@ function createRetentionBatch({ customerName, fileName, operator, sourceFile }) 
   retentionLogs.unshift(log);
   details.forEach((detail) => appendRetentionDeviceLogIfTerminal(detail, log));
   return log;
+}
+
+const volumeRuleTargetKinds = ["套餐", "预购流量池", "共享流量池"];
+const volumeRuleUsageUnits = ["%", "MB", "GB", "TB"];
+const volumeRuleExpiryUnits = ["天"];
+
+function getVolumeRulePackageOptions() {
+  const names = new Set(packages.map((item) => item.packageName));
+  [
+    "Monthly Fixed_null_2026-09-28",
+    "Monthly Fixed_ESIMCNXTCHN_2026-09-22",
+    "Monthly PAYG_ESIMCNXTCHN_2026-08-20",
+    "Direct Pre-Pay_AR-IOTCONNECT_2026-08-18"
+  ].forEach((name) => names.add(name));
+  return [...names].sort((a, b) => a.localeCompare(b));
+}
+
+function getVolumeRulePoolOptions(customerName, poolKind) {
+  return dataPools
+    .filter((pool) => pool.poolType === poolKind && (!customerName || pool.customerName === customerName))
+    .map((pool) => pool.poolName)
+    .filter((name, index, list) => list.indexOf(name) === index)
+    .sort((a, b) => a.localeCompare(b));
+}
+
+function formatVolumeRuleAlertDisplay(value, unit) {
+  if (!value) return "";
+  if (unit === "天") return `${value}天`;
+  if (unit === "%") return `${value}%`;
+  return `${value}${unit}`;
+}
+
+function parseVolumeRuleAlertValue(display, ruleCategory) {
+  const fallbackUnit = ruleCategory === "到期类" ? "天" : "%";
+  if (!display || display === "—") return { value: "", unit: fallbackUnit };
+  if (display.endsWith("天")) return { value: display.slice(0, -1), unit: "天" };
+  if (display.endsWith("%")) return { value: display.slice(0, -1), unit: "%" };
+  for (const unit of ["MB", "GB", "TB"]) {
+    if (display.endsWith(unit)) return { value: display.slice(0, -unit.length), unit };
+  }
+  return { value: display, unit: fallbackUnit };
+}
+
+function ensureVolumeRuleKindOption(select, kind) {
+  if (!kind || kind === "—") return;
+  if ([...select.options].some((option) => option.value === kind)) {
+    select.value = kind;
+    return;
+  }
+  const option = document.createElement("option");
+  option.value = kind;
+  option.textContent = kind;
+  option.selected = true;
+  select.appendChild(option);
+}
+
+function syncVolumeRuleCategoryRadios(form) {
+  const outLabel = form.querySelector(".volume-rule-category-out-of-region");
+  const isPackage = form.elements.targetKind.value === "套餐";
+  if (outLabel) outLabel.hidden = !isPackage;
+  if (!isPackage && form.elements.ruleCategory.value === "超区域类") {
+    const usageRadio = form.querySelector('input[name="ruleCategory"][value="用量类"]');
+    if (usageRadio) usageRadio.checked = true;
+  }
+  syncVolumeRuleAlertField(form);
+}
+
+function syncVolumeRuleAlertField(form) {
+  const field = form.querySelector("#volumeRuleAlertField");
+  const hide = form.elements.ruleCategory.value === "超区域类";
+  if (field) field.hidden = hide;
+  const categoryField = form.querySelector("#volumeRuleCategoryRadios")?.closest(".field");
+  if (categoryField) categoryField.classList.toggle("volume-rule-field-full", hide);
+  const alertInput = form.elements.alertValue;
+  if (alertInput) alertInput.required = !hide && !form.classList.contains("is-edit-mode");
+}
+
+function syncVolumeRuleAlertUnits(form) {
+  syncVolumeRuleAlertField(form);
+  if (form.elements.ruleCategory.value === "超区域类") return;
+  const unitSelect = form.elements.alertUnit;
+  if (unitSelect?.disabled) return;
+  const category = form.elements.ruleCategory.value;
+  const usage = category === "用量类";
+  const options = usage ? volumeRuleUsageUnits : volumeRuleExpiryUnits;
+  const current = unitSelect.value;
+  unitSelect.innerHTML = options.map((unit) => `<option value="${unit}">${unit}</option>`).join("");
+  unitSelect.value = options.includes(current) ? current : options[0];
+}
+
+function syncVolumeRuleTargetFields(form) {
+  const kind = form.elements.targetKind.value;
+  const packageField = form.querySelector("#volumeRulePackageField");
+  const poolField = form.querySelector("#volumeRulePoolField");
+  const showPackage = kind === "套餐";
+  const showPool = kind === "预购流量池" || kind === "共享流量池" || kind === "定期流量池";
+  if (packageField) packageField.hidden = !showPackage;
+  if (poolField) poolField.hidden = !showPool;
+  if (!showPackage && form.elements.packageName) {
+    form.elements.packageName.value = "";
+  }
+  if (!showPool && form.elements.poolName) {
+    form.elements.poolName.value = "";
+  }
+  if (showPool) {
+    refreshVolumeRulePoolSelect(form);
+  }
+  syncVolumeRuleCategoryRadios(form);
+}
+
+function refreshVolumeRulePoolSelect(form) {
+  const select = form.querySelector("#volumeRulePoolSelect");
+  if (!select) return;
+  const kind = form.elements.targetKind.value;
+  const customerName = form.elements.customerName.value.trim();
+  const pools = getVolumeRulePoolOptions(customerName, kind);
+  const current = select.value;
+  select.innerHTML = `
+    <option value="">请选择流量池名称</option>
+    ${pools.map((name) => `<option value="${escapeAttr(name)}">${name}</option>`).join("")}
+  `;
+  if (pools.includes(current)) select.value = current;
+  else if (current) {
+    const extra = document.createElement("option");
+    extra.value = current;
+    extra.textContent = current;
+    extra.selected = true;
+    select.appendChild(extra);
+  }
+}
+
+function fillVolumeRuleFormFromRow(form, row) {
+  if (!row) return;
+  const modal = form.closest(".modal");
+  const title = modal?.querySelector("#volumeRuleFormTitle");
+  if (title) title.textContent = "修改规则";
+  form.elements.ruleName.value = row.ruleName || "";
+  ensureVolumeRuleKindOption(form.elements.targetKind, row.kind);
+  form.elements.customerName.value = row.customerName === "—" ? "" : (row.customerName || "");
+  $$('input[name="ruleCategory"]', form).forEach((input) => {
+    input.checked = input.value === row.ruleCategory;
+  });
+  syncVolumeRuleAlertUnits(form);
+  const { value: alertRaw, unit: alertUnit } = parseVolumeRuleAlertValue(row.alertValue, row.ruleCategory);
+  form.elements.alertValue.value = alertRaw;
+  if ([...form.elements.alertUnit.options].some((option) => option.value === alertUnit)) {
+    form.elements.alertUnit.value = alertUnit;
+  }
+  $$('input[name="pushMethod"]', form).forEach((input) => {
+    input.checked = input.value === (row.pushMethod || "邮箱");
+  });
+  form.elements.pushAddress.value = row.pushAddress || "";
+  syncVolumeRuleTargetFields(form);
+  if (row.kind === "套餐") {
+    form.elements.packageName.value = row.targetName || "";
+  } else if (row.kind === "预购流量池" || row.kind === "共享流量池" || row.kind === "定期流量池") {
+    refreshVolumeRulePoolSelect(form);
+    if (row.targetName) form.elements.poolName.value = row.targetName;
+  }
+  form.elements.ruleName.disabled = true;
+  form.elements.targetKind.disabled = true;
+  form.elements.customerName.disabled = true;
+  form.elements.alertUnit.disabled = true;
+  form.elements.ruleName.required = false;
+  form.classList.add("is-edit-mode");
+  syncVolumeRuleCategoryRadios(form);
+}
+
+function openVolumeRuleFormModal(row = null) {
+  const fragment = $("#volumeRuleFormTemplate").content.cloneNode(true);
+  const form = fragment.querySelector("#volumeRuleForm");
+  const customerList = fragment.querySelector("#volumeRuleCustomerList");
+  const packageList = fragment.querySelector("#volumeRulePackageList");
+  customerList.innerHTML = customerOptions.map((name) => `<option value="${escapeAttr(name)}"></option>`).join("");
+  const packageNames = getVolumeRulePackageOptions();
+  if (row?.kind === "套餐" && row.targetName && !packageNames.includes(row.targetName)) {
+    packageNames.push(row.targetName);
+  }
+  packageList.innerHTML = packageNames.map((name) => `<option value="${escapeAttr(name)}"></option>`).join("");
+  const editingId = row?.id ?? null;
+  const editingLockedAlertUnit = row
+    ? parseVolumeRuleAlertValue(row.alertValue, row.ruleCategory).unit
+    : null;
+  if (row) fillVolumeRuleFormFromRow(form, row);
+  form.elements.targetKind.addEventListener("change", () => syncVolumeRuleTargetFields(form));
+  form.elements.customerName.addEventListener("change", () => {
+    if (form.elements.targetKind.value === "预购流量池" || form.elements.targetKind.value === "共享流量池") {
+      refreshVolumeRulePoolSelect(form);
+    }
+  });
+  form.elements.customerName.addEventListener("input", () => {
+    if (form.elements.targetKind.value === "预购流量池" || form.elements.targetKind.value === "共享流量池") {
+      refreshVolumeRulePoolSelect(form);
+    }
+  });
+  $$('input[name="ruleCategory"]', form).forEach((input) => input.addEventListener("change", () => syncVolumeRuleAlertUnits(form)));
+  if (!editingId) syncVolumeRuleAlertUnits(form);
+  syncVolumeRuleTargetFields(form);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const ruleName = form.elements.ruleName.value.trim();
+    const targetKind = form.elements.targetKind.value;
+    const customerName = form.elements.customerName.value.trim();
+    const ruleCategory = form.elements.ruleCategory.value;
+    const alertRaw = form.elements.alertValue.value.trim();
+    const alertUnit = editingLockedAlertUnit ?? form.elements.alertUnit.value;
+    const pushAddress = form.elements.pushAddress.value.trim();
+    if (!ruleName || !pushAddress) {
+      showToast("请填写必填项");
+      return;
+    }
+    let targetName = "";
+    if (targetKind === "套餐") {
+      targetName = form.elements.packageName.value.trim();
+      if (!targetName) {
+        showToast("请选择或输入套餐名称");
+        return;
+      }
+    } else if (targetKind === "预购流量池" || targetKind === "共享流量池" || targetKind === "定期流量池") {
+      targetName = form.elements.poolName.value;
+      if (!targetName) {
+        showToast("请选择流量池名称");
+        return;
+      }
+    }
+    if (ruleCategory !== "超区域类" && !alertRaw) {
+      showToast("请输入告警值");
+      return;
+    }
+    if (ruleCategory === "超区域类" && targetKind !== "套餐") {
+      showToast("超区域类规则仅适用于套餐");
+      return;
+    }
+    const alertValue = ruleCategory === "超区域类" ? "—" : formatVolumeRuleAlertDisplay(alertRaw, alertUnit);
+    const payload = {
+      customerName: customerName || "—",
+      targetName,
+      ruleName,
+      kind: targetKind || "—",
+      ruleCategory,
+      pushMethod: "邮箱",
+      pushAddress,
+      alertValue
+    };
+    if (editingId != null) {
+      const existing = volumeAlertRules.find((item) => item.id === editingId);
+      if (existing) {
+        Object.assign(existing, {
+          targetName,
+          ruleCategory,
+          pushMethod: "邮箱",
+          pushAddress,
+          alertValue
+        });
+      }
+      closeModal(form.closest(".modal"));
+      render();
+      showToast("达量规则已修改");
+      return;
+    }
+    const nextId = volumeAlertRules.length ? Math.max(...volumeAlertRules.map((item) => item.id)) + 1 : 1;
+    volumeAlertRules.unshift({
+      id: nextId,
+      ...payload,
+      enabled: true
+    });
+    closeModal(form.closest(".modal"));
+    state.page = 1;
+    render();
+    showToast("达量规则已添加");
+  });
+  openModal(fragment);
+}
+
+function renderVolumeRuleCategoryTag(category) {
+  return `<span class="status success volume-rule-tag">${category}</span>`;
+}
+
+function renderVolumeRulesTable(rows) {
+  const selectedCount = rows.filter((row) => state.selectedVolumeRules.has(row.id)).length;
+  $("#tableHead").innerHTML = `
+    <tr>
+      <th><input type="checkbox" class="checkbox" id="volumeRulesCheckAll" ${rows.length && selectedCount === rows.length ? "checked" : ""}></th>
+      <th>客户名称</th>
+      <th>套餐/流量池名称</th>
+      <th>规则名称</th>
+      <th>类型</th>
+      <th>规则类型</th>
+      <th>推送方式</th>
+      <th>推送地址</th>
+      <th>告警值</th>
+      <th>状态</th>
+      <th>操作</th>
+    </tr>
+  `;
+  $("#tableBody").innerHTML = rows.length ? rows.map((row) => `
+    <tr>
+      <td><input type="checkbox" class="checkbox" data-volume-rule-id="${row.id}" ${state.selectedVolumeRules.has(row.id) ? "checked" : ""}></td>
+      <td class="content-cell" title="${escapeAttr(row.customerName)}">${row.customerName}</td>
+      <td class="content-cell" title="${escapeAttr(row.targetName)}">${row.targetName}</td>
+      <td>${row.ruleName}</td>
+      <td>${row.kind}</td>
+      <td>${renderVolumeRuleCategoryTag(row.ruleCategory)}</td>
+      <td>${row.pushMethod}</td>
+      <td class="content-cell" title="${escapeAttr(row.pushAddress)}">${row.pushAddress}</td>
+      <td>${row.alertValue}</td>
+      <td>${renderDataPoolSwitch(row.enabled, `data-volume-rule-toggle="${row.id}"`)}</td>
+      <td>
+        <div class="op-group">
+          <button type="button" class="op-btn" data-volume-rule-action="edit" data-id="${row.id}">修改</button>
+          <button type="button" class="op-btn danger" data-volume-rule-action="delete" data-id="${row.id}">删除</button>
+        </div>
+      </td>
+    </tr>
+  `).join("") : emptyRow(11);
+
+  $("#volumeRulesCheckAll")?.addEventListener("change", (event) => {
+    rows.forEach((row) => {
+      if (event.target.checked) state.selectedVolumeRules.add(row.id);
+      else state.selectedVolumeRules.delete(row.id);
+    });
+    renderTable();
+  });
+  $$("[data-volume-rule-id]").forEach((checkbox) => checkbox.addEventListener("change", () => {
+    const id = Number(checkbox.dataset.volumeRuleId);
+    if (checkbox.checked) state.selectedVolumeRules.add(id);
+    else state.selectedVolumeRules.delete(id);
+    renderTable();
+  }));
+  $$("[data-volume-rule-toggle]").forEach((input) => input.addEventListener("change", () => {
+    const row = volumeAlertRules.find((item) => item.id === Number(input.dataset.volumeRuleToggle));
+    if (row) row.enabled = input.checked;
+    showToast(input.checked ? "规则已启用" : "规则已关闭");
+  }));
+  $$("[data-volume-rule-action]").forEach((button) => button.addEventListener("click", () => {
+    const row = volumeAlertRules.find((item) => item.id === Number(button.dataset.id));
+    if (!row) return;
+    if (button.dataset.volumeRuleAction === "delete") {
+      confirmAction("删除规则", `确定删除达量规则「${row.ruleName}」吗？`, () => {
+        const index = volumeAlertRules.findIndex((item) => item.id === row.id);
+        if (index > -1) volumeAlertRules.splice(index, 1);
+        state.selectedVolumeRules.delete(row.id);
+        showToast("删除成功");
+        renderTable();
+      });
+      return;
+    }
+    if (button.dataset.volumeRuleAction === "edit") {
+      openVolumeRuleFormModal(row);
+    }
+  }));
 }
 
 function renderRetentionTable(rows) {
@@ -8702,6 +9162,7 @@ function openDataPoolForm() {
       totalQuota: capacityText,
       monthlyFixedQuota: isMonthlyFixedType ? capacityText : null,
       inPoolUsage: isPrepaidType ? "N/A" : "0 MB",
+      monthlyInPoolUsage: isPrepaidType ? "N/A" : "0 MB",
       monthlyOverPoolUsage: isPrepaidType ? "N/A" : "0 MB",
       monthlyOverUsage: isPrepaidType ? "N/A" : "0 MB",
       monthlyRemaining: isShared ? "0 MB" : capacityText,
@@ -8744,6 +9205,9 @@ function openPackageForm() {
   const smsSwitchBtn = fragment.querySelector("#packageSmsSwitch");
   const smsStateText = fragment.querySelector("#packageSmsStateText");
   const smsEnabledInput = form.elements.smsEnabled;
+  const outOfRegionSwitchBtn = fragment.querySelector("#packageOutOfRegionSwitch");
+  const outOfRegionStateText = fragment.querySelector("#packageOutOfRegionStateText");
+  const outOfRegionEnabledInput = form.elements.outOfRegionAutoSuspend;
   const packageTypeSelect = form.elements.packageType;
 
   const isMonthlyPaygPackage = () => packageTypeSelect.value === "Monthly PAYG";
@@ -8775,6 +9239,26 @@ function openPackageForm() {
     syncSmsSwitch();
   }
 
+  let outOfRegionAutoSuspend = false;
+  const syncOutOfRegionSwitch = () => {
+    if (!outOfRegionSwitchBtn) return;
+    outOfRegionSwitchBtn.classList.toggle("is-on", outOfRegionAutoSuspend);
+    outOfRegionSwitchBtn.classList.toggle("is-off", !outOfRegionAutoSuspend);
+    if (outOfRegionStateText) {
+      outOfRegionStateText.textContent = outOfRegionAutoSuspend ? "开启" : "关闭";
+      outOfRegionStateText.classList.toggle("is-on", outOfRegionAutoSuspend);
+    }
+    outOfRegionSwitchBtn.setAttribute("aria-pressed", outOfRegionAutoSuspend ? "true" : "false");
+    if (outOfRegionEnabledInput) outOfRegionEnabledInput.value = outOfRegionAutoSuspend ? "1" : "0";
+  };
+  if (outOfRegionSwitchBtn) {
+    outOfRegionSwitchBtn.addEventListener("click", () => {
+      outOfRegionAutoSuspend = !outOfRegionAutoSuspend;
+      syncOutOfRegionSwitch();
+    });
+    syncOutOfRegionSwitch();
+  }
+
   customerSelect.innerHTML = `<option value="">请选择</option>${customerOptions.map((name) => `<option value="${escapeAttr(name)}">${name}</option>`).join("")}`;
   const quoteNumbers = [...new Set(packageQuotes.map((item) => item.quoteNo).filter(Boolean))];
   quoteSelect.innerHTML = `<option value="">请选择</option>${quoteNumbers.map((no) => `<option value="${escapeAttr(no)}">${no}</option>`).join("")}`;
@@ -8790,6 +9274,14 @@ function openPackageForm() {
     quotePreview.hidden = true;
     regionTags.innerHTML = "";
     regionBody.innerHTML = "";
+    outOfRegionAutoSuspend = false;
+    syncOutOfRegionSwitch();
+  };
+
+  const packageHasMappableRegions = (quote) => {
+    if (!quote) return false;
+    const details = (quote.regionDetails || []).filter((item) => !quote.regions?.length || quote.regions.includes(item.priceGroup));
+    return details.length > 0;
   };
 
   const renderQuotePreview = () => {
@@ -8849,6 +9341,11 @@ function openPackageForm() {
       showToast("请选择报价编号");
       return;
     }
+    const quoteForSave = findPackageQuoteByNo(formData.quoteNo);
+    if (formData.outOfRegionAutoSuspend === "1" && !packageHasMappableRegions(quoteForSave)) {
+      showToast("开启超区域自动停机须先配置套餐目标区域");
+      return;
+    }
     packages.unshift({
       id: Date.now(),
       customerName: formData.customerName,
@@ -8861,7 +9358,8 @@ function openPackageForm() {
       remark: formData.remark || "",
       quoteNo: formData.quoteNo,
       smsEnabled: formData.smsEnabled === "1",
-      freeSmsCount: formData.freeSmsCount || ""
+      freeSmsCount: formData.freeSmsCount || "",
+      outOfRegionAutoSuspend: formData.outOfRegionAutoSuspend === "1"
     });
     closeModal(form);
     state.page = 1;
