@@ -2416,7 +2416,8 @@ table.data-pool-cards-table td {
 }
 
 .package-form .field.payg-hidden,
-.package-form .package-quote-preview-regions.payg-hidden {
+.package-form .package-quote-preview-regions.payg-hidden,
+.package-form .package-out-of-region-field.payg-hidden {
   display: none !important;
 }
 

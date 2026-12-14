@@ -6811,7 +6811,19 @@ function createRetentionBatch({ customerName, fileName, operator, sourceFile }) 
   return log;
 }
 
-const volumeRuleTargetKinds = ["套餐", "预购流量池", "共享流量池"];
+const volumeRuleTargetKinds = ["套餐", "预购流量池", "共享流量池", "卡组", "单卡"];
+const volumeRuleCardGroupOptions = [
+  "万利Ryan卡组",
+  "万利ryan管理",
+  "test-1",
+  "test-2",
+  "11",
+  "已发货",
+  "测试",
+  "test组",
+  "test组2",
+  "子账户卡组"
+];
 const volumeRuleUsageUnits = ["%", "MB", "GB", "TB"];
 const volumeRuleExpiryUnits = ["天"];
 
@@ -6865,6 +6877,22 @@ function ensureVolumeRuleKindOption(select, kind) {
   select.appendChild(option);
 }
 
+function ensureVolumeRuleCustomerOption(select, customerName) {
+  if (!customerName || customerName === "—") {
+    select.value = "";
+    return;
+  }
+  if ([...select.options].some((option) => option.value === customerName)) {
+    select.value = customerName;
+    return;
+  }
+  const option = document.createElement("option");
+  option.value = customerName;
+  option.textContent = customerName;
+  option.selected = true;
+  select.appendChild(option);
+}
+
 function syncVolumeRuleCategoryRadios(form) {
   const outLabel = form.querySelector(".volume-rule-category-out-of-region");
   const isPackage = form.elements.targetKind.value === "套餐";
@@ -6899,22 +6927,50 @@ function syncVolumeRuleAlertUnits(form) {
   unitSelect.value = options.includes(current) ? current : options[0];
 }
 
+function populateVolumeRuleCardGroupSelect(form) {
+  const select = form.querySelector("#volumeRuleCardGroupSelect");
+  if (!select) return;
+  const current = select.value;
+  const names = [...volumeRuleCardGroupOptions];
+  if (current && !names.includes(current)) names.push(current);
+  select.innerHTML = `
+    <option value="">请选择卡组</option>
+    ${names.map((name) => `<option value="${escapeAttr(name)}">${name}</option>`).join("")}
+  `;
+  if (names.includes(current)) select.value = current;
+}
+
 function syncVolumeRuleTargetFields(form) {
   const kind = form.elements.targetKind.value;
   const packageField = form.querySelector("#volumeRulePackageField");
   const poolField = form.querySelector("#volumeRulePoolField");
+  const cardGroupField = form.querySelector("#volumeRuleCardGroupField");
+  const iccidField = form.querySelector("#volumeRuleIccidField");
   const showPackage = kind === "套餐";
   const showPool = kind === "预购流量池" || kind === "共享流量池" || kind === "定期流量池";
+  const showCardGroup = kind === "卡组";
+  const showIccid = kind === "单卡";
   if (packageField) packageField.hidden = !showPackage;
   if (poolField) poolField.hidden = !showPool;
+  if (cardGroupField) cardGroupField.hidden = !showCardGroup;
+  if (iccidField) iccidField.hidden = !showIccid;
   if (!showPackage && form.elements.packageName) {
     form.elements.packageName.value = "";
   }
   if (!showPool && form.elements.poolName) {
     form.elements.poolName.value = "";
   }
+  if (!showCardGroup && form.elements.cardGroupName) {
+    form.elements.cardGroupName.value = "";
+  }
+  if (!showIccid && form.elements.ruleIccid) {
+    form.elements.ruleIccid.value = "";
+  }
   if (showPool) {
     refreshVolumeRulePoolSelect(form);
+  }
+  if (showCardGroup) {
+    populateVolumeRuleCardGroupSelect(form);
   }
   syncVolumeRuleCategoryRadios(form);
 }
@@ -6923,7 +6979,7 @@ function refreshVolumeRulePoolSelect(form) {
   const select = form.querySelector("#volumeRulePoolSelect");
   if (!select) return;
   const kind = form.elements.targetKind.value;
-  const customerName = form.elements.customerName.value.trim();
+  const customerName = (form.elements.customerName.value || "").trim();
   const pools = getVolumeRulePoolOptions(customerName, kind);
   const current = select.value;
   select.innerHTML = `
@@ -6947,7 +7003,7 @@ function fillVolumeRuleFormFromRow(form, row) {
   if (title) title.textContent = "修改规则";
   form.elements.ruleName.value = row.ruleName || "";
   ensureVolumeRuleKindOption(form.elements.targetKind, row.kind);
-  form.elements.customerName.value = row.customerName === "—" ? "" : (row.customerName || "");
+  ensureVolumeRuleCustomerOption(form.elements.customerName, row.customerName);
   $$('input[name="ruleCategory"]', form).forEach((input) => {
     input.checked = input.value === row.ruleCategory;
   });
@@ -6967,10 +7023,17 @@ function fillVolumeRuleFormFromRow(form, row) {
   } else if (row.kind === "预购流量池" || row.kind === "共享流量池" || row.kind === "定期流量池") {
     refreshVolumeRulePoolSelect(form);
     if (row.targetName) form.elements.poolName.value = row.targetName;
+  } else if (row.kind === "卡组") {
+    populateVolumeRuleCardGroupSelect(form);
+    if (row.targetName) form.elements.cardGroupName.value = row.targetName;
+  } else if (row.kind === "单卡") {
+    form.elements.ruleIccid.value = row.targetName || "";
   }
   form.elements.ruleName.disabled = true;
   form.elements.targetKind.disabled = true;
   form.elements.customerName.disabled = true;
+  if (form.elements.cardGroupName) form.elements.cardGroupName.disabled = true;
+  if (form.elements.ruleIccid) form.elements.ruleIccid.disabled = true;
   form.elements.alertUnit.disabled = true;
   form.elements.ruleName.required = false;
   form.classList.add("is-edit-mode");
@@ -6980,9 +7043,12 @@ function fillVolumeRuleFormFromRow(form, row) {
 function openVolumeRuleFormModal(row = null) {
   const fragment = $("#volumeRuleFormTemplate").content.cloneNode(true);
   const form = fragment.querySelector("#volumeRuleForm");
-  const customerList = fragment.querySelector("#volumeRuleCustomerList");
+  const customerSelect = form.elements.customerName;
   const packageList = fragment.querySelector("#volumeRulePackageList");
-  customerList.innerHTML = customerOptions.map((name) => `<option value="${escapeAttr(name)}"></option>`).join("");
+  customerSelect.innerHTML = `
+    <option value="">请选择客户名称</option>
+    ${customerOptions.map((name) => `<option value="${escapeAttr(name)}">${name}</option>`).join("")}
+  `;
   const packageNames = getVolumeRulePackageOptions();
   if (row?.kind === "套餐" && row.targetName && !packageNames.includes(row.targetName)) {
     packageNames.push(row.targetName);
@@ -6995,11 +7061,6 @@ function openVolumeRuleFormModal(row = null) {
   if (row) fillVolumeRuleFormFromRow(form, row);
   form.elements.targetKind.addEventListener("change", () => syncVolumeRuleTargetFields(form));
   form.elements.customerName.addEventListener("change", () => {
-    if (form.elements.targetKind.value === "预购流量池" || form.elements.targetKind.value === "共享流量池") {
-      refreshVolumeRulePoolSelect(form);
-    }
-  });
-  form.elements.customerName.addEventListener("input", () => {
     if (form.elements.targetKind.value === "预购流量池" || form.elements.targetKind.value === "共享流量池") {
       refreshVolumeRulePoolSelect(form);
     }
@@ -7031,6 +7092,18 @@ function openVolumeRuleFormModal(row = null) {
       targetName = form.elements.poolName.value;
       if (!targetName) {
         showToast("请选择流量池名称");
+        return;
+      }
+    } else if (targetKind === "卡组") {
+      targetName = form.elements.cardGroupName.value;
+      if (!targetName) {
+        showToast("请选择卡组");
+        return;
+      }
+    } else if (targetKind === "单卡") {
+      targetName = form.elements.ruleIccid.value.trim();
+      if (!targetName) {
+        showToast("请输入 ICCID");
         return;
       }
     }
@@ -9208,15 +9281,27 @@ function openPackageForm() {
   const outOfRegionSwitchBtn = fragment.querySelector("#packageOutOfRegionSwitch");
   const outOfRegionStateText = fragment.querySelector("#packageOutOfRegionStateText");
   const outOfRegionEnabledInput = form.elements.outOfRegionAutoSuspend;
+  const outOfRegionSwitchField = fragment.querySelector("#packageOutOfRegionSwitchField");
   const packageTypeSelect = form.elements.packageType;
 
   const isMonthlyPaygPackage = () => packageTypeSelect.value === "Monthly PAYG";
+  const supportsOutOfRegionAutoSuspend = () => {
+    const type = packageTypeSelect.value;
+    return type === "Monthly Fixed" || type === "Direct Pre-Pay";
+  };
 
   const applyMonthlyPaygFieldVisibility = () => {
     const payg = isMonthlyPaygPackage();
     [priceField, totalField, regionBlock].forEach((node) => {
       if (node) node.classList.toggle("payg-hidden", payg);
     });
+    if (outOfRegionSwitchField) {
+      outOfRegionSwitchField.classList.toggle("payg-hidden", !supportsOutOfRegionAutoSuspend());
+    }
+    if (!supportsOutOfRegionAutoSuspend()) {
+      outOfRegionAutoSuspend = false;
+      syncOutOfRegionSwitch();
+    }
   };
 
   let smsEnabled = false;
@@ -9342,7 +9427,9 @@ function openPackageForm() {
       return;
     }
     const quoteForSave = findPackageQuoteByNo(formData.quoteNo);
-    if (formData.outOfRegionAutoSuspend === "1" && !packageHasMappableRegions(quoteForSave)) {
+    const outOfRegionAllowed = supportsOutOfRegionAutoSuspend();
+    const outOfRegionOn = outOfRegionAllowed && formData.outOfRegionAutoSuspend === "1";
+    if (outOfRegionOn && !packageHasMappableRegions(quoteForSave)) {
       showToast("开启超区域自动停机须先配置套餐目标区域");
       return;
     }
@@ -9359,7 +9446,7 @@ function openPackageForm() {
       quoteNo: formData.quoteNo,
       smsEnabled: formData.smsEnabled === "1",
       freeSmsCount: formData.freeSmsCount || "",
-      outOfRegionAutoSuspend: formData.outOfRegionAutoSuspend === "1"
+      outOfRegionAutoSuspend: outOfRegionOn
     });
     closeModal(form);
     state.page = 1;

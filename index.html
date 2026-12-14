@@ -143,11 +143,11 @@
                   </span>
                   <span class="prototype-doc-open">↗</span>
                 </a>
-                <a class="prototype-doc-item" href="./Published/流量池补充说明文档.pdf?v=20261204-1505" target="_blank" rel="noopener">
+                <a class="prototype-doc-item" href="./Published/流量池补充说明文档.pdf?v=20261214-1021" target="_blank" rel="noopener">
                   <span class="prototype-doc-icon">PDF</span>
                   <span class="prototype-doc-text">
                     <span class="prototype-doc-name">流量池补充说明文档</span>
-                    <span class="prototype-doc-meta">2026-12-04 15:05:41 更新 · V1.0 · Patrick</span>
+                    <span class="prototype-doc-meta">2026-12-14 10:21:27 更新 · V1.0 · Patrick</span>
                   </span>
                   <span class="prototype-doc-open">↗</span>
                 </a>
@@ -223,11 +223,11 @@
                 <span class="prototype-doc-count">(1 份文档)</span>
               </button>
               <div class="prototype-doc-list">
-                <a class="prototype-doc-item" href="./Published/MCC区域限制_PRD.pdf?v=20261204-1820" target="_blank" rel="noopener">
+                <a class="prototype-doc-item" href="./Published/MCC区域限制_PRD.pdf?v=20261214-1015" target="_blank" rel="noopener">
                   <span class="prototype-doc-icon">PDF</span>
                   <span class="prototype-doc-text">
                     <span class="prototype-doc-name">MCC区域限制_PRD</span>
-                    <span class="prototype-doc-meta">2026-12-04 18:20:16 更新 · V1.0 · Patrick</span>
+                    <span class="prototype-doc-meta">2026-12-14 10:15:12 更新 · V1.1 · Patrick</span>
                   </span>
                   <span class="prototype-doc-open">↗</span>
                 </a>
@@ -1940,16 +1940,29 @@
         <label class="field">
           <span>类型</span>
           <select name="targetKind" id="volumeRuleTargetKind">
-            <option value="">请选择流量池类型</option>
+            <option value="">请选择类型</option>
             <option value="套餐">套餐</option>
             <option value="预购流量池">预购流量池</option>
             <option value="共享流量池">共享流量池</option>
+            <option value="卡组">卡组</option>
+            <option value="单卡">单卡</option>
           </select>
         </label>
         <label class="field volume-rule-field-full">
           <span>客户名称</span>
-          <input type="text" name="customerName" id="volumeRuleCustomerInput" list="volumeRuleCustomerList" placeholder="请输入客户名称" autocomplete="off">
-          <datalist id="volumeRuleCustomerList"></datalist>
+          <select name="customerName" id="volumeRuleCustomerSelect">
+            <option value="">请选择客户名称</option>
+          </select>
+        </label>
+        <label class="field volume-rule-target-field volume-rule-field-full" id="volumeRuleCardGroupField" hidden>
+          <span>卡组</span>
+          <select name="cardGroupName" id="volumeRuleCardGroupSelect">
+            <option value="">请选择卡组</option>
+          </select>
+        </label>
+        <label class="field volume-rule-target-field volume-rule-field-full" id="volumeRuleIccidField" hidden>
+          <span>ICCID</span>
+          <input type="text" name="ruleIccid" id="volumeRuleIccidInput" placeholder="请输入 ICCID" autocomplete="off">
         </label>
         <label class="field volume-rule-target-field volume-rule-field-full" id="volumeRulePackageField" hidden>
           <span>套餐名称</span>
